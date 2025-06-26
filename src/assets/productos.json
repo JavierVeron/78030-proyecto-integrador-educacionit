@@ -1,0 +1,68 @@
+[
+    {
+        "id": 1,
+        "nombre": "Kobe V Protro",
+        "precio": "399999",
+        "stock": "10",
+        "marca": "Nike",
+        "categoria": "basquet",
+        "detalles": "Zapatillas de Basquet para Hombre",
+        "foto": "https://nikearprod.vtexassets.com/arquivos/ids/1391614-1200-1200?width=1200&height=1200&aspect=true",
+        "envio": true
+    },
+    {
+        "id": 2,
+        "nombre": "Nike Dunk Low Retro Panda",
+        "precio": "199999",
+        "stock": "10",
+        "marca": "Nike",
+        "categoria": "basquet",
+        "detalles": "Zapatillas de Basquet para Hombre",
+        "foto": "https://nikearprod.vtexassets.com/arquivos/ids/452072-1000-1000?v=638149278547530000&width=1000&height=1000&aspect=true",
+        "envio": false
+    },
+    {
+        "id": 3,
+        "nombre": "Nike Air Max Excee",
+        "precio": "199999",
+        "stock": "10",
+        "marca": "Nike",
+        "categoria": "moda",
+        "detalles": "Zapatillas de Moda para Hombre",
+        "foto": "https://nikearprod.vtexassets.com/arquivos/ids/628039-1200-1200?width=1200&height=1200&aspect=true",
+        "envio": false
+    },
+    {
+        "id": 4,
+        "nombre": "Nike SB Dunk Low Pro",
+        "precio": "199999",
+        "stock": "10",
+        "marca": "Nike",
+        "categoria": "moda",
+        "detalles": "Zapatillas de Moda Unisex",
+        "foto": "https://nikearprod.vtexassets.com/arquivos/ids/1363459-1200-1200?width=1200&height=1200&aspect=true",
+        "envio": false
+    },
+    {
+        "id": 5,
+        "nombre": "Nike Dunk Low",
+        "precio": "229999",
+        "stock": "10",
+        "marca": "Nike",
+        "categoria": "moda",
+        "detalles": "Zapatillas de Moda para Mujer",
+        "foto": "https://nikearprod.vtexassets.com/arquivos/ids/1394463-1200-1200?width=1200&height=1200&aspect=true",
+        "envio": true
+    },
+    {
+        "id": 6,
+        "nombre": "Jordan Heir Series",
+        "precio": "219999",
+        "stock": "10",
+        "marca": "Nike",
+        "categoria": "basquet",
+        "detalles": "Zapatillas Jordan para Mujer",
+        "foto": "https://nikearprod.vtexassets.com/arquivos/ids/1373225-1000-1000?v=638747912409900000&width=1000&height=1000&aspect=true",
+        "envio": true
+    }
+]
