@@ -12,10 +12,10 @@ const CarritoDeCompras = () => {
 
     if (carrito.length == 0) {
         return (
-            <div className="container">
+            <div className="container my-5">
                 <div className="row">
                     <div className="col text-center">
-                        <h1 className="fw-bold">Carrito de Compras vacío!</h1>
+                        <h2 className="text-danger">Carrito de Compras vacío!</h2>
                     </div>
                 </div>
             </div>
@@ -23,9 +23,10 @@ const CarritoDeCompras = () => {
     }
 
     return (
-        <div className="container">
+        <div className="container my-5">
             <div className="row">
                 <div className="col">
+                    <h1 className="display-6 text-center">Carrito de Compras</h1>
                     <table className="table">
                         <tbody>
                             {
