@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react"
-import productos from "../assets/productos.json"
+import { useContext, useEffect, useState } from "react"
 import Card from "./Card"
 import { useParams } from "react-router-dom";
+import { APIContext } from "./context/APIContext";
 
 const Catalogo = () => {
+    const {productos} = useContext(APIContext);
     const [items, setItems] = useState([]);
     const {id} = useParams();
 

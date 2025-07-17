@@ -1,6 +1,6 @@
 [
     {
-        "id": 1,
+        "id": "1",
         "nombre": "Kobe V Protro",
         "precio": "399999",
         "stock": "10",
@@ -11,7 +11,7 @@
         "envio": true
     },
     {
-        "id": 2,
+        "id": "2",
         "nombre": "Nike Dunk Low Retro Panda",
         "precio": "199999",
         "stock": "10",
@@ -22,7 +22,7 @@
         "envio": false
     },
     {
-        "id": 3,
+        "id": "3",
         "nombre": "Nike Air Max Excee",
         "precio": "199999",
         "stock": "10",
@@ -33,7 +33,7 @@
         "envio": false
     },
     {
-        "id": 4,
+        "id": "4",
         "nombre": "Nike SB Dunk Low Pro",
         "precio": "199999",
         "stock": "10",
@@ -44,7 +44,7 @@
         "envio": false
     },
     {
-        "id": 5,
+        "id": "5",
         "nombre": "Nike Dunk Low",
         "precio": "229999",
         "stock": "10",
@@ -55,7 +55,7 @@
         "envio": true
     },
     {
-        "id": 6,
+        "id": "6",
         "nombre": "Jordan Heir Series",
         "precio": "219999",
         "stock": "10",
