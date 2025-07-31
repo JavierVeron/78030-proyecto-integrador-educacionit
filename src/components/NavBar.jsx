@@ -1,9 +1,8 @@
-import { useContext } from "react"
 import { Link } from "react-router-dom"
-import { APIContext } from "./context/APIContext"
+import { useSelector } from "react-redux"
 
 const NavBar = () => {
-    const {cantidadProductosCarrito} = useContext(APIContext);
+    const total = useSelector(state => state.carrito.total);
 
     return (
         <ul className="nav justify-content-center">
@@ -20,7 +19,7 @@ const NavBar = () => {
                 <Link to={"/alta"} className="nav-link text-dark fw-bold">Alta</Link>
             </li>
             <li className="nav-item">
-                <Link to={"/carrito"} className="nav-link text-dark fw-bold">Carrito ({cantidadProductosCarrito()}) <i className="bi bi-cart"></i></Link>
+                <Link to={"/carrito"} className="nav-link text-dark fw-bold">Carrito ({total}) <i className="bi bi-cart"></i></Link>
             </li>
         </ul>
     )

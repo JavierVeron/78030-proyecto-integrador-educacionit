@@ -1,16 +1,20 @@
 import { createContext, useEffect, useState } from "react";
-import mockAPI from "../mockAPI";
+import { useDispatch } from "react-redux";
+import { ELIMINAR_PRODUCTO_ACTION } from "../redux/actions/productsActions";
+//import mockAPI from "../mockAPI";
 
 export const APIContext = createContext();
 
 const APIContextProvider = ({children}) => {
-    const [productos, setProductos] = useState([]);
+    /* const [productos, setProductos] = useState([]);
     const [carrito, setCarrito] = useState([]);
-    const [actualizar, setActualizar] = useState(true);
+    const [actualizar, setActualizar] = useState(true); */
     const [mensaje, setMensaje] = useState("");
     const [tipoMensaje, setTipoMensaje] = useState("");
+    const [idProducto, setIdProducto] = useState(0);
+    const dispatch = useDispatch();
 
-    useEffect(() => {
+    /* useEffect(() => {
         (async () => {
             const response = await mockAPI.get("/productos");
             setProductos(response.data);
@@ -104,19 +108,30 @@ const APIContextProvider = ({children}) => {
         } else {
             eliminarProductoCarrito(id);
         }
+    } */
+
+    const eliminarProducto = async (id) => {
+        dispatch(ELIMINAR_PRODUCTO_ACTION(id));
+        mostrarToast("Se eliminó el Producto:!", "error");
     }
 
     const mostrarToast = (message, type) => {        
         setMensaje(message);
         setTipoMensaje(type == "error" ? "bg-danger" : type == "warning" ? "bg-warning" : "bg-success");
-        const liveToast = document.getElementById("liveToast");
-        const toastBootstrap = bootstrap.Toast.getOrCreateInstance(liveToast);        
+        const nikeToast = document.getElementById("nikeToast");
+        const toastBootstrap = bootstrap.Toast.getOrCreateInstance(nikeToast);        
         toastBootstrap.show();
     }
 
-    return <APIContext.Provider value={{productos, carrito, agregarProducto, editarProducto, eliminarProducto, agregarProductoCarrito, eliminarProductoCarrito, vaciarCarrito, cantidadProductosCarrito, sumaProductosCarrito, incrementarItem, decrementarItem, mostrarToast}}>
+    const mostrarModal = (id, message) => {
+        setMensaje(message);
+        setIdProducto(id);
+    }
+
+    /* return <APIContext.Provider value={{productos, carrito, agregarProducto, editarProducto, eliminarProducto, agregarProductoCarrito, eliminarProductoCarrito, vaciarCarrito, cantidadProductosCarrito, sumaProductosCarrito, incrementarItem, decrementarItem, mostrarToast, mostrarModal}}> */
+    return <APIContext.Provider value={{mostrarToast, mostrarModal}}>
         <div className="toast-container position-fixed top-0 end-0 p-3">
-            <div id="liveToast" className="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div id="nikeToast" className="toast" role="alert" aria-live="assertive" aria-atomic="true">
                 <div className={`toast-header text-white ${tipoMensaje}`}>
                     <img src="https://nikearprod.vteximg.com.br/arquivos/favicon-32x32.png" alt="Nike Argentina" width={16} />
                     <strong className="me-auto mx-1">Nike Argentina</strong>
@@ -125,6 +140,24 @@ const APIContextProvider = ({children}) => {
                 </div>
                 <div className="toast-body">
                     {mensaje}
+                </div>
+            </div>
+        </div>
+
+        <div className="modal fade" id="nikeModal" tabIndex="-1" aria-labelledby="nikeModal" aria-hidden="true">
+            <div className="modal-dialog">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <h1 className="modal-title fs-5">Nike Argentina</h1>
+                    <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div className="modal-body">
+                    {mensaje}
+                </div>
+                <div className="modal-footer">
+                    <button type="button" className="btn btn-primary" data-bs-dismiss="modal" onClick={() => {eliminarProducto(idProducto)}}>Aceptar</button>
+                    <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
                 </div>
             </div>
         </div>

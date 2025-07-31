@@ -1,5 +1,7 @@
 import { useContext, useEffect, useState } from "react"
 import { APIContext } from "./context/APIContext";
+import { useDispatch, useSelector } from "react-redux";
+import { AGREGAR_PRODUCTO_ACTION, EDITAR_PRODUCTO_ACTION } from "./redux/actions/productsActions";
 
 const Alta = () => {
     const [nombre, setNombre] = useState("Air Jordan 1 Low SE");
@@ -10,7 +12,9 @@ const Alta = () => {
     const [detalles, setDetalles] = useState("Suaves. Elegantes. Sólidos. Los AJ1 Low ofrecen un look clásico e impecable que resulta familiar y moderno.");
     const [foto, setFoto] = useState("https://nikearprod.vtexassets.com/arquivos/ids/1066689-1200-1200?width=1200&height=1200&aspect=true");
     const [envio, setEnvio] = useState(true);
-    const {productos, agregarProducto, editarProducto, eliminarProducto} = useContext(APIContext);
+    const {mostrarToast, mostrarModal} = useContext(APIContext);
+    const productos = useSelector(state => state.productos);
+    const dispatch = useDispatch();
     const [deshabilitarEnvio, setDeshabilitarEnvio] = useState(true);
     const [edicion, setEdicion] = useState(false);
     const [idProducto, setIdProducto] = useState(0);
@@ -40,12 +44,6 @@ const Alta = () => {
         setEnvio(producto.envio);
     }
 
-    const editProduct = () => {
-        const producto = {nombre, precio, stock, marca, categoria, detalles, foto, envio};
-        editarProducto(idProducto, producto);
-        limpiarCampos();
-    }
-
     const limpiarCampos = () => {
         setNombre("");
         setPrecio("");
@@ -58,16 +56,21 @@ const Alta = () => {
 
     const addProduct = () => {
         const producto = {nombre, precio, stock, marca, categoria, detalles, foto, envio};
-        agregarProducto(producto);
+        dispatch(AGREGAR_PRODUCTO_ACTION(producto));
+        mostrarToast("Se agregó el Producto!", "ok");
+        limpiarCampos();
+    }
+
+    const editProduct = () => {
+        const producto = {nombre, precio, stock, marca, categoria, detalles, foto, envio};
+        dispatch(EDITAR_PRODUCTO_ACTION(idProducto, producto));
+        mostrarToast("Se actualizó el Producto!", "warning");
         limpiarCampos();
     }
 
     const deleteProduct = (id) => {
-        const pregunta = confirm("Esta seguro que desea eliminar el Producto: #" + id);
-        
-        if (pregunta) { 
-            eliminarProducto(id);
-        }
+        let messsage = "Esta seguro que desea eliminar el Producto: #" + id + "?";
+        mostrarModal(id, messsage);
     }
 
     return (
@@ -126,7 +129,7 @@ const Alta = () => {
                                         <td className="align-middle">{item.marca}</td>
                                         <td className="align-middle">{item.categoria}</td>
                                         <td className="align-middle">{item.envio ? <b>Envío Gratis</b> : ""}</td>
-                                        <td className="align-middle text-end"><button className="btn btn-dark" onClick={(e) => {actualizar(item.id)}}>Editar</button><button className="btn btn-dark ms-1" disabled={edicion ? "disabled" : ""} onClick={(e) => {deleteProduct(item.id)}}>Eliminar</button></td>
+                                        <td className="align-middle text-end"><button className="btn btn-dark" onClick={() => {actualizar(item.id)}}>Editar</button><button className="btn btn-dark ms-1" disabled={edicion ? "disabled" : ""} data-bs-toggle="modal" data-bs-target="#nikeModal" onClick={() => {deleteProduct(item.id)}}>Eliminar</button></td>
                                     </tr>
                                 ))
                             }

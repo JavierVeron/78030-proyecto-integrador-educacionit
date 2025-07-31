@@ -1,10 +1,12 @@
 import { useContext, useEffect, useState } from "react"
+import { useSelector } from "react-redux"
 import Card from "./Card"
 import { useParams } from "react-router-dom";
 import { APIContext } from "./context/APIContext";
 
 const Catalogo = () => {
-    const {productos} = useContext(APIContext);
+    //const {productos} = useContext(APIContext);
+    const productos = useSelector(state => state.productos)
     const [items, setItems] = useState([]);
     const {id} = useParams();
 

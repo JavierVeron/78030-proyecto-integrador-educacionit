@@ -1,8 +1,16 @@
 import { useContext } from "react";
 import { APIContext } from "./context/APIContext";
+import { useDispatch } from "react-redux";
+import { AGREGAR_PRODUCTO_CARRITO_ACTION } from "./redux/actions/cartActions";
 
 const Card = ({item}) => {
-    const {agregarProductoCarrito} = useContext(APIContext);
+    const {mostrarToast} = useContext(APIContext);
+    const dispatch = useDispatch();
+
+    const agregarProductoCarrito = (id) => {
+        dispatch(AGREGAR_PRODUCTO_CARRITO_ACTION(id));
+        mostrarToast("Se agregó al Carrito, el Producto: #" + id, "ok");
+    }
 
     return (
         <div className="col-md-4">
