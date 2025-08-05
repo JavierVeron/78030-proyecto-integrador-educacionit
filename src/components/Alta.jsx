@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from "react"
 import { APIContext } from "./context/APIContext";
 import { useDispatch, useSelector } from "react-redux";
-import { AGREGAR_PRODUCTO_ACTION, EDITAR_PRODUCTO_ACTION } from "./redux/actions/productsActions";
+import { AGREGAR_PRODUCTO_ACTION, EDITAR_PRODUCTO_ACTION, OBTENER_PRODUCTOS_ACTION } from "./redux/actions/productsActions";
 
 const Alta = () => {
     const [nombre, setNombre] = useState("Air Jordan 1 Low SE");
@@ -13,17 +13,46 @@ const Alta = () => {
     const [foto, setFoto] = useState("https://nikearprod.vtexassets.com/arquivos/ids/1066689-1200-1200?width=1200&height=1200&aspect=true");
     const [envio, setEnvio] = useState(true);
     const {mostrarToast, mostrarModal} = useContext(APIContext);
-    const productos = useSelector(state => state.productos);
+    const {productos, loading, error} = useSelector(state => state.productos);
+    const [items, setItems] = useState([]);
     const dispatch = useDispatch();
     const [deshabilitarEnvio, setDeshabilitarEnvio] = useState(true);
     const [edicion, setEdicion] = useState(false);
     const [idProducto, setIdProducto] = useState(0);
 
     useEffect(() => {
+        dispatch(OBTENER_PRODUCTOS_ACTION());        
+    }, [dispatch]);
+
+    useEffect(() => {
         if (nombre && precio && stock && marca && categoria && detalles && foto) {
             setDeshabilitarEnvio(false);
         }
     })
+
+    if (loading) {
+        return (
+            <div className="container my-5">
+                <div className="row">
+                    <div className="col text-center">
+                        <h2 className="text-warning">Cargando...</h2>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
+    if (error) {
+        return (
+            <div className="container my-5">
+                <div className="row">
+                    <div className="col text-center">
+                        <h2 className="text-danger">Error en la Conexión con la API!</h2>
+                    </div>
+                </div>
+            </div>
+        )
+    }
 
     const cancelarEdicion = () => {
         limpiarCampos();

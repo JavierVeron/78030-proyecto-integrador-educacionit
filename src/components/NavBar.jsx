@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { useSelector } from "react-redux"
+import CampoBusqueda from "./CampoBusqueda";
 
 const NavBar = () => {
     const total = useSelector(state => state.carrito.total);
@@ -21,6 +22,7 @@ const NavBar = () => {
             <li className="nav-item">
                 <Link to={"/carrito"} className="nav-link text-dark fw-bold">Carrito ({total}) <i className="bi bi-cart"></i></Link>
             </li>
+            <CampoBusqueda />
         </ul>
     )
 }
